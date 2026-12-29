@@ -120,20 +120,19 @@ export function NavToolbar({ groups }: { groups: RenderedNavGroup[] }) {
                   <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
-              {isOpen && (
-                <div id={`${id}-panel-${idx}`} className={isWide ? "tk-nav-panel is-wide" : "tk-nav-panel"}>
-                  <ul>
-                    {group.items.map((t) => (
-                      <li key={t.slug}>
-                        <Link href={t.href} aria-current={isCurrent(t) ? "page" : undefined} onClick={closeAll}>
-                          <strong>{t.name}</strong>
-                          <span>{t.description}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+              {/* Stays mounted while shut, so CSS can animate it closing. */}
+              <div id={`${id}-panel-${idx}`} hidden={!isOpen} className={isWide ? "tk-nav-panel is-wide" : "tk-nav-panel"}>
+                <ul>
+                  {group.items.map((t) => (
+                    <li key={t.slug}>
+                      <Link href={t.href} aria-current={isCurrent(t) ? "page" : undefined} onClick={closeAll}>
+                        <strong>{t.name}</strong>
+                        <span>{t.description}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           );
         })}

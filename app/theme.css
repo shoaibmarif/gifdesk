@@ -175,6 +175,44 @@ main li p a,
     padding: 10px 12px;
   }
 }
+/* The menu slides down and back up, and so does each group's list. `allow-discrete` keeps them
+   displayed until the closing move ends; browsers without it open and shut at once. */
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .tk-header-nav .tk-toolbar-grouped {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transition: opacity 260ms ease, clip-path 260ms ease, display 260ms allow-discrete;
+  }
+  .tk-header-nav .tk-toolbar-grouped.is-menu-open {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+  .tk-header-nav .tk-toolbar-grouped .tk-nav-group .tk-nav-panel {
+    grid-template-rows: 0fr;
+    padding-block-end: 0;
+    overflow: hidden;
+    transition: grid-template-rows 260ms ease, padding 260ms ease, display 260ms allow-discrete;
+  }
+  .tk-header-nav .tk-toolbar-grouped .tk-nav-group .tk-nav-panel:not([hidden]) {
+    display: grid;
+    grid-template-rows: 1fr;
+    padding-block-end: 12px;
+  }
+  .tk-header-nav .tk-nav-panel ul {
+    min-height: 0;
+    overflow: hidden;
+  }
+  @starting-style {
+    .tk-header-nav .tk-toolbar-grouped.is-menu-open {
+      opacity: 0;
+      clip-path: inset(0 0 100% 0);
+    }
+    .tk-header-nav .tk-toolbar-grouped .tk-nav-group .tk-nav-panel:not([hidden]) {
+      grid-template-rows: 0fr;
+      padding-block-end: 0;
+    }
+  }
+}
 .tk-brand-accent {
   margin-inline-start: 0.25em;
 }
@@ -941,6 +979,50 @@ main li p a,
   }
   to {
     background-position: 0 0;
+  }
+}
+
+/* Page loader: the ring and play mark from the logo. */
+.gd-page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--tk-bg);
+  color: var(--tk-brand);
+  /* A page that opens within 150ms never shows it. */
+  transition: opacity 0s 150ms, visibility 0s 150ms;
+  /* If the scripts never start or a link fails, it still goes away by itself. */
+  animation: gd-uncover 300ms 6s forwards;
+}
+.gd-page-loader.is-done {
+  visibility: hidden;
+  opacity: 0;
+  transition: none;
+  animation: none;
+}
+@keyframes gd-uncover {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gd-page-loader.is-done {
+    transition: opacity 300ms ease, visibility 300ms;
+  }
+  .gd-page-loader-ring {
+    transform-origin: center;
+    animation: gd-spin 900ms linear infinite;
+  }
+  .is-done .gd-page-loader-ring {
+    animation-play-state: paused;
+  }
+}
+@keyframes gd-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
