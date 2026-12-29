@@ -110,49 +110,8 @@ main li p a,
 .tk-header-nav .tk-nav-panel a {
   padding: 14px 16px;
 }
-/* The logo, menu and links no longer fit on one line: the menu takes its own row. */
-@media (max-width: 900px) {
-  .tk-header-actions {
-    margin-inline-start: auto;
-  }
-  .tk-header {
-    position: relative;
-  }
-  .tk-header-row {
-    flex-wrap: wrap;
-    row-gap: 4px;
-    padding-block: 6px 10px;
-  }
-  .tk-header-nav {
-    order: 1;
-    width: 100%;
-  }
-  .tk-header-nav .tk-toolbar-grouped {
-    justify-content: flex-end;
-  }
-}
-@media (max-width: 480px) {
-  .tk-brand {
-    gap: 8px;
-    font-size: 15px;
-  }
-  .tk-header-nav .tk-toolbar-grouped {
-    gap: 4px;
-  }
-  .tk-header-nav .tk-nav-group {
-    flex: 1 1 auto;
-  }
-  .tk-header-nav .tk-nav-trigger {
-    justify-content: center;
-    width: 100%;
-    min-height: 44px;
-    gap: 2px;
-    padding: 6px 0;
-    font-size: 13px;
-  }
-  .tk-header-nav .tk-toolbar-grouped .tk-nav-group .tk-nav-panel {
-    inset-inline: 0;
-  }
+.tk-nav-toggle {
+  display: none;
 }
 .tk-nav-trigger {
   min-height: 44px;
@@ -162,6 +121,59 @@ main li p a,
 .tk-nav-trigger.is-open,
 .tk-nav-trigger:hover {
   background: none;
+}
+/* Phones and tablets: one menu button; the groups open below the bar as a list. */
+@media (max-width: 900px) {
+  .tk-header {
+    position: relative;
+  }
+  .tk-nav-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-inline-end: -10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--tk-text);
+    cursor: pointer;
+  }
+  .tk-nav-toggle[aria-expanded="true"] {
+    color: var(--tk-brand);
+  }
+  .tk-header-nav .tk-toolbar-grouped {
+    display: none;
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    padding: 0 clamp(16px, 5vw, 96px) 16px;
+    background: var(--tk-ink);
+  }
+  .tk-header-nav .tk-toolbar-grouped.is-menu-open {
+    display: block;
+  }
+  .tk-header-nav .tk-nav-group {
+    border-top: 1px solid var(--tk-border);
+  }
+  .tk-header-nav .tk-nav-trigger {
+    justify-content: space-between;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 0;
+    font-size: 16px;
+  }
+  .tk-header-nav .tk-toolbar-grouped .tk-nav-group .tk-nav-panel {
+    position: static;
+    width: auto;
+    max-height: none;
+    padding: 0 0 12px;
+    border: 0;
+    background: none;
+  }
+  .tk-header-nav .tk-nav-panel a {
+    padding: 10px 12px;
+  }
 }
 .tk-brand-accent {
   margin-inline-start: 0.25em;
