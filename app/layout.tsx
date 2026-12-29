@@ -2,7 +2,7 @@ import "#shared/ui/styles.css";
 import "./theme.css";
 import type { ReactNode } from "react";
 import { Poppins } from "next/font/google";
-import { SiteLayout } from "#shared/ui";
+import { GoogleTag, SiteLayout } from "#shared/ui";
 import { site } from "../site.config";
 
 // Downloaded at build time and served from this site (no request to Google at runtime).
@@ -12,6 +12,9 @@ const body = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700", 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-theme="light" className={body.variable}>
+      <head>
+        <GoogleTag gtmId={site.analytics?.gtmId} />
+      </head>
       <body>
         <link rel="alternate" type="application/rss+xml" title={`${site.name} Blog`} href="/blog/rss.xml" />
         <SiteLayout site={site}>{children}</SiteLayout>

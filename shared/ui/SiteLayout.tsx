@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { OWNER } from "#shared/core";
 import { liveTools, localizedPath, relatedProjects, type SiteConfig } from "#shared/seo";
 import { ComingSoon } from "./ComingSoon.tsx";
-import { GoogleTag } from "./GoogleTag.tsx";
 import { Icon } from "./icons.tsx";
 import { FooterLocaleLinks, HeaderLocaleSwitcher } from "./LocaleSwitcher.tsx";
 import { NavToolbar } from "./NavToolbar.tsx";
@@ -236,7 +235,6 @@ export function SiteLayout({
         </div>
       </footer>
 
-      <GoogleTag gtmId={site.analytics?.gtmId} />
     </>
   );
 }

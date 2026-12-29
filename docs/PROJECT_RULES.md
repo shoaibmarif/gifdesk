@@ -264,7 +264,7 @@ Never send file names, file contents, typed text, email addresses or anything a 
 
 **Cookie policy page (`/cookie-policy/`).** Use a table with these columns: name, provider (first party or Google), purpose, and duration. It covers the GA4 cookies (`_ga` and `_ga_<ID>`, up to 2 years), and the localStorage keys. Give the date it was last updated.
 
-**Performance.** The Google tag must stay out of the critical path: no render-blocking script, and load them only after the page is interactive. Count them in the 150 KB budget check.
+**Performance.** The Google tag must stay out of the critical path: `gtm.js` loads with `defer` from the page head, after the setup code, where Google's tag check can find it. Count it in the 150 KB budget check.
 
 ## A11. Every project looks different
 
