@@ -1139,16 +1139,8 @@ main {
   gap: 12px;
 }
 
-.tk-header-link {
-  color: var(--tk-ink-text);
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  padding: 6px 10px;
-}
-
-.tk-header-link:hover {
-  color: var(--tk-brand);
+.tk-header-actions:empty {
+  display: none;
 }
 
 .tk-brand-logo {

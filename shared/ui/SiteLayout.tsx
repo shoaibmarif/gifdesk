@@ -6,7 +6,7 @@ import { ComingSoon } from "./ComingSoon.tsx";
 import { ConsentBanner, CookieSettingsButton } from "./ConsentBanner.tsx";
 import { Icon } from "./icons.tsx";
 import { FooterLocaleLinks, HeaderLocaleSwitcher } from "./LocaleSwitcher.tsx";
-import { HeaderLink, NavToolbar } from "./NavToolbar.tsx";
+import { NavToolbar } from "./NavToolbar.tsx";
 
 const href = (slug: string, locale?: string) => localizedPath(slug, locale);
 
@@ -79,9 +79,6 @@ export function SiteLayout({
           ) : null}
 
           <div className="tk-header-actions">
-            {ext?.blog && (
-              <HeaderLink href={href("blog", locale)}>Blog</HeaderLink>
-            )}
             {publishedLocales.length > 1 && (
               <HeaderLocaleSwitcher locales={publishedLocales} fallbackLocale={locale} fallbackPath={currentPath} />
             )}

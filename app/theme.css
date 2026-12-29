@@ -159,9 +159,6 @@ main li p a,
   padding: 10px 18px;
   border: 0;
 }
-.tk-header-link {
-  padding: 10px 18px;
-}
 .tk-nav-trigger.is-open,
 .tk-nav-trigger:hover {
   background: none;
@@ -180,8 +177,6 @@ main li p a,
 .tk-nav-trigger:hover,
 .tk-nav-trigger.is-open,
 .tk-nav-trigger.is-current,
-.tk-header-link:hover,
-.tk-header-link.is-current,
 .tk-nav-panel a:hover strong,
 .tk-nav-panel a:focus-visible strong,
 .tk-nav-panel a[aria-current] strong {

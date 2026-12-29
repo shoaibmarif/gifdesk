@@ -20,16 +20,6 @@ const MENU_EVENT = "tk:menu-open";
 
 const trimSlash = (path: string) => path.replace(/\/+$/, "");
 
-/** A plain header link that is marked while its section is open. */
-export function HeaderLink({ href, children }: { href: string; children: string }) {
-  const isCurrent = `${trimSlash(usePathname())}/`.startsWith(`${trimSlash(href)}/`);
-  return (
-    <Link href={href} className={isCurrent ? "tk-header-link is-current" : "tk-header-link"}>
-      {children}
-    </Link>
-  );
-}
-
 export function NavToolbar({ groups }: { groups: RenderedNavGroup[] }) {
   const pathname = usePathname();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
