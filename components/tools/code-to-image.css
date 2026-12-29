@@ -1,0 +1,9 @@
+.ci-editor textarea {
+  width: 100%;
+  min-height: 11rem;
+  resize: vertical;
+  font: 0.875rem/1.55 ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+  tab-size: 4;
+  white-space: pre;
+  overflow: auto;
+}

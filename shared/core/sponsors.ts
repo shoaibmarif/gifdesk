@@ -10,6 +10,7 @@ export type Sponsor = {
 
 export const SPONSORS: Sponsor[] = [
   { name: "Tool Enhancer", url: "https://toolenhancer.com/", tagline: "Enhance your everyday tools" },
+  { name: "CalcDigit", url: "https://calcdigit.com/", tagline: "Free online calculators" },
 ];
 
 export const SPONSOR_SLOTS = 5;

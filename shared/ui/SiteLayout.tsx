@@ -4,18 +4,18 @@ import { OWNER } from "#shared/core";
 import { liveTools, localizedPath, relatedProjects, type SiteConfig } from "#shared/seo";
 import { ComingSoon } from "./ComingSoon.tsx";
 import { ConsentBanner, CookieSettingsButton } from "./ConsentBanner.tsx";
-import { Icon, type IconName } from "./icons.tsx";
+import { Icon } from "./icons.tsx";
 import { FooterLocaleLinks, HeaderLocaleSwitcher } from "./LocaleSwitcher.tsx";
-import { NavToolbar } from "./NavToolbar.tsx";
-
-const TRUST: { icon: IconName; title: string; text: string }[] = [
-  { icon: "shield", title: "100% private", text: "Files never leave your device" },
-  { icon: "bolt", title: "Instant", text: "No uploads, no waiting" },
-  { icon: "user", title: "No sign-up", text: "Open the page and start" },
-  { icon: "gift", title: "Free to use", text: "Every tool, no limits" },
-];
+import { HeaderLink, NavToolbar } from "./NavToolbar.tsx";
 
 const href = (slug: string, locale?: string) => localizedPath(slug, locale);
+
+/** The gap before "Desk" is CSS, so the name is still read and copied as one word. */
+const WORDMARK = (
+  <span>
+    G<span className="tk-brand-dot">i</span>f<span className="tk-brand-accent">Desk</span>
+  </span>
+);
 
 /** Shared header, tool menu and footer for every project. */
 export function SiteLayout({
@@ -44,12 +44,6 @@ export function SiteLayout({
         Skip to content
       </a>
 
-      <div className="tk-topbar">
-        <div className="tk-wrap">
-          Your files stay on <strong>your device</strong>. Everything runs in your browser.
-        </div>
-      </div>
-
       <header className="tk-header">
         <div className="tk-wrap tk-header-row">
           <Link href={href("", locale)} className="tk-brand">
@@ -60,14 +54,33 @@ export function SiteLayout({
                 {site.name.charAt(0)}
               </span>
             )}
-            <span>{site.name}</span>
+            {WORDMARK}
           </Link>
+
+          {site.navGroups?.length ? (
+            <nav aria-label="Tools" className="tk-toolbar tk-header-nav">
+              <NavToolbar
+                groups={site.navGroups
+                  .map((group) => ({
+                    label: group.label,
+                    items: group.slugs
+                      .map((s) => toolBySlug.get(s))
+                      .filter((t): t is (typeof tools)[number] => Boolean(t))
+                      .map((t) => ({
+                        slug: t.slug,
+                        name: t.name,
+                        description: t.description,
+                        href: href(t.slug, locale),
+                      })),
+                  }))
+                  .filter((g) => g.items.length > 0)}
+              />
+            </nav>
+          ) : null}
 
           <div className="tk-header-actions">
             {ext?.blog && (
-              <Link href={href("blog", locale)} className="tk-header-link">
-                Blog
-              </Link>
+              <HeaderLink href={href("blog", locale)}>Blog</HeaderLink>
             )}
             {publishedLocales.length > 1 && (
               <HeaderLocaleSwitcher locales={publishedLocales} fallbackLocale={locale} fallbackPath={currentPath} />
@@ -82,57 +95,22 @@ export function SiteLayout({
         </div>
       </header>
 
-      {site.navGroups?.length ? (
+      {!site.navGroups?.length && tools.length > 1 && (
         <nav aria-label="Tools" className="tk-toolbar">
-          <NavToolbar
-            groups={site.navGroups
-              .map((group) => ({
-                label: group.label,
-                items: group.slugs
-                  .map((s) => toolBySlug.get(s))
-                  .filter((t): t is (typeof tools)[number] => Boolean(t))
-                  .map((t) => ({
-                    slug: t.slug,
-                    name: t.name,
-                    description: t.description,
-                    href: href(t.slug, locale),
-                  })),
-              }))
-              .filter((g) => g.items.length > 0)}
-          />
+          <div className="tk-wrap tk-toolbar-row">
+            {tools.map((t) => (
+              <Link key={t.slug} href={href(t.slug, locale)}>
+                {t.name}
+              </Link>
+            ))}
+          </div>
         </nav>
-      ) : (
-        tools.length > 1 && (
-          <nav aria-label="Tools" className="tk-toolbar">
-            <div className="tk-wrap tk-toolbar-row">
-              {tools.map((t) => (
-                <Link key={t.slug} href={href(t.slug, locale)}>
-                  {t.name}
-                </Link>
-              ))}
-            </div>
-          </nav>
-        )
       )}
 
       <main id="main">{comingSoon ? <ComingSoon site={site} /> : children}</main>
 
       <footer className="tk-footer">
         <div className="tk-wrap">
-          <ul className="tk-trust">
-            {TRUST.map((t) => (
-              <li key={t.title}>
-                <span className="tk-trust-icon">
-                  <Icon name={t.icon} size={22} />
-                </span>
-                <span>
-                  <strong>{t.title}</strong>
-                  <small>{t.text}</small>
-                </span>
-              </li>
-            ))}
-          </ul>
-
           <div className="tk-footer-grid">
             <div>
               <Link href={href("", locale)} className="tk-brand">
@@ -143,7 +121,7 @@ export function SiteLayout({
                     {site.name.charAt(0)}
                   </span>
                 )}
-                <span>{site.name}</span>
+                {WORDMARK}
               </Link>
               <p>{site.tagline}</p>
             </div>
@@ -172,61 +150,99 @@ export function SiteLayout({
                 )}
               </ul>
             </div>
+            {ext && (
+              <div>
+                <p className="tk-footer-title">{site.name}</p>
+                <ul>
+                  {ext.about && (
+                    <li>
+                      <Link href={href("about", locale)}>About</Link>
+                    </li>
+                  )}
+                  {ext.contact && (
+                    <li>
+                      <Link href={href("contact", locale)}>Contact</Link>
+                    </li>
+                  )}
+                  {ext.blog && (
+                    <li>
+                      <Link href={href("blog", locale)}>Blog</Link>
+                    </li>
+                  )}
+                  {ext.sponsors && (
+                    <li>
+                      <Link href={href("sponsors", locale)}>Sponsors</Link>
+                    </li>
+                  )}
+                </ul>
+              </div>
+            )}
             <div>
               <p className="tk-footer-title">Privacy</p>
               <p>Nothing is uploaded. Your files are processed inside your browser and never reach a server.</p>
-              {ext && (
-                <ul className="tk-footer-owner">
+              {ext?.legal && (
+                <ul>
                   <li>
-                    <a href={OWNER.links.github} target="_blank" rel="me noopener">
-                      GitHub
-                    </a>
+                    <Link href={href("privacy-policy", locale)}>Privacy Policy</Link>
                   </li>
                   <li>
-                    <a href={OWNER.links.linkedin} target="_blank" rel="me noopener">
-                      LinkedIn
-                    </a>
+                    <Link href={href("cookie-policy", locale)}>Cookie Policy</Link>
                   </li>
                   <li>
-                    <a href={OWNER.links.portfolio} target="_blank" rel="me noopener">
-                      Portfolio
-                    </a>
+                    <CookieSettingsButton />
                   </li>
+                  <li>
+                    <Link href={href("terms", locale)}>Terms</Link>
+                  </li>
+                  {ext.disclaimer && (
+                    <li>
+                      <Link href={href("disclaimer", locale)}>Disclaimer</Link>
+                    </li>
+                  )}
                 </ul>
               )}
             </div>
           </div>
 
-          {ext && (
-            <nav aria-label="Site links" className="tk-footer-links">
-              {ext.about && <Link href={href("about", locale)}>About</Link>}
-              {ext.contact && <Link href={href("contact", locale)}>Contact</Link>}
-              {ext.blog && <Link href={href("blog", locale)}>Blog</Link>}
-              {ext.sponsors && <Link href={href("sponsors", locale)}>Sponsors</Link>}
-              {ext.legal && (
-                <>
-                  <Link href={href("privacy-policy", locale)}>Privacy Policy</Link>
-                  <Link href={href("cookie-policy", locale)}>Cookie Policy</Link>
-                  <CookieSettingsButton />
-                  <Link href={href("terms", locale)}>Terms</Link>
-                  {ext.disclaimer && <Link href={href("disclaimer", locale)}>Disclaimer</Link>}
-                </>
-              )}
-            </nav>
-          )}
-
           {publishedLocales.length > 1 && (
             <FooterLocaleLinks locales={publishedLocales} fallbackLocale={locale} fallbackPath={currentPath} />
           )}
 
+          {ext && (
+            <ul className="tk-footer-owner">
+              <li>
+                <a href={OWNER.links.repo} target="_blank" rel="me noopener" aria-label="GitHub" title="GitHub">
+                  <Icon name="github" />
+                </a>
+              </li>
+              <li>
+                <a href={OWNER.links.linkedin} target="_blank" rel="me noopener" aria-label="LinkedIn" title="LinkedIn">
+                  <Icon name="linkedin" />
+                </a>
+              </li>
+              <li>
+                <a href={OWNER.links.portfolio} target="_blank" rel="me noopener" aria-label="Portfolio" title="Portfolio">
+                  <Icon name="briefcase" />
+                </a>
+              </li>
+            </ul>
+          )}
+
           <p className="tk-footer-bottom">
             © {new Date().getFullYear()} {site.name}
-            {ext ? ` - Built by ${OWNER.name}` : ""}
+            {ext && (
+              <>
+                {" - Built by "}
+                <a href={OWNER.links.portfolio} target="_blank" rel="me noopener">
+                  {OWNER.name}
+                </a>
+              </>
+            )}
           </p>
         </div>
       </footer>
 
-      {ext && <ConsentBanner gaId={site.analytics?.gaId} cookiePolicyHref={href("cookie-policy", locale)} />}
+      {ext && <ConsentBanner gtmId={site.analytics?.gtmId} cookiePolicyHref={href("cookie-policy", locale)} />}
     </>
   );
 }

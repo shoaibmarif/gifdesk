@@ -6,7 +6,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   OPEN_CONSENT_EVENT,
   applyConsentMode,
-  isActiveGaId,
+  isActiveGtmId,
   openConsentSettings,
   readConsentCookie,
   writeConsentCookie,
@@ -17,10 +17,10 @@ const emptySubscribe = () => () => {};
 
 /** Cookie consent banner + Google Consent Mode v2 loader (Part A10). */
 export function ConsentBanner({
-  gaId,
+  gtmId,
   cookiePolicyHref = "/cookie-policy/",
 }: {
-  gaId?: string;
+  gtmId?: string;
   cookiePolicyHref?: string;
 }) {
   const hydrated = useSyncExternalStore(
@@ -47,11 +47,10 @@ export function ConsentBanner({
     setReopened(false);
   };
 
-  const activeGa = isActiveGaId(gaId);
-
   return (
     <>
-      {activeGa && (
+      {/* Nothing from Google loads before the visitor accepts. */}
+      {choice === "granted" && isActiveGtmId(gtmId) && (
         <>
           <Script id="tk-gtag-init" strategy="afterInteractive">
             {`
@@ -59,21 +58,18 @@ export function ConsentBanner({
               function gtag(){dataLayer.push(arguments);}
               window.gtag = gtag;
               gtag('consent', 'default', {
-                analytics_storage: '${choice === "granted" ? "granted" : "denied"}',
+                analytics_storage: 'granted',
                 ad_storage: 'denied',
                 ad_user_data: 'denied',
                 ad_personalization: 'denied'
               });
               gtag('js', new Date());
-              gtag('config', '${gaId}', { anonymize_ip: true });
+              // A shared Code to Image link holds the visitor's code after '#': never report that part.
+              if (location.hash.startsWith('#code=')) gtag('set', 'page_location', location.origin + location.pathname);
+              dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
             `}
           </Script>
-          {choice === "granted" && (
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`}
-              strategy="afterInteractive"
-            />
-          )}
+          <Script src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`} strategy="afterInteractive" />
         </>
       )}
 
@@ -81,7 +77,7 @@ export function ConsentBanner({
         <div className="tk-consent" role="dialog" aria-modal="false" aria-label="Cookie preferences">
           <div className="tk-consent-inner tk-wrap">
             <p className="tk-consent-text">
-              Your files stay on your device. Optional analytics cookies help measure tool usage. See the{" "}
+              Can we use analytics cookies to see which tools get used? See the{" "}
               <Link href={cookiePolicyHref}>Cookie policy</Link>.
             </p>
             <div className="tk-consent-actions">

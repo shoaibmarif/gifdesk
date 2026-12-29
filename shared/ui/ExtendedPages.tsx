@@ -22,7 +22,6 @@ const p = (path: string, locale?: string) => (locale && locale !== "en" ? `/${lo
 
 function PageShell({
   site,
-  eyebrow,
   title,
   intro,
   trail,
@@ -30,7 +29,6 @@ function PageShell({
   children,
 }: {
   site: SiteConfig;
-  eyebrow: string;
   title: string;
   intro: string;
   trail: { name: string; path: string }[];
@@ -54,7 +52,6 @@ function PageShell({
               ))}
             </ol>
           </nav>
-          <p className="tk-eyebrow">{eyebrow}</p>
           <h1 className="tk-hero-title">{title}</h1>
           <p className="tk-hero-intro">{intro}</p>
         </div>
@@ -95,7 +92,7 @@ export function OwnerLinksList() {
 export function AuthorBox({ locale = "en" }: { locale?: string }) {
   return (
     <aside className="tk-author-box" aria-label="Author details">
-      <p className="tk-eyebrow">Written by</p>
+      <p className="tk-blog-meta">Written by</p>
       <h3>{OWNER.name}</h3>
       <p>{OWNER.bio}</p>
       <p className="tk-author-links">
@@ -132,21 +129,19 @@ export function AboutPageView({ site, locale = "en" }: { site: SiteConfig; local
       />
       <PageShell
         site={site}
-        eyebrow="About"
         title={`About ${site.name}`}
-        intro={`${site.name} gives people fast, free, privacy-first browser tools where the numbers and files they enter stay on their own device.`}
+        intro={`${site.name} is a set of free tools for collages, GIFs, screenshots and mockups. They run in your browser.`}
         trail={[{ name: "About", path: "about" }]}
         locale={locale}
       >
-        <h2>How the browser-only promise works</h2>
+        <h2>Where your files go</h2>
         <p>
-          Every tool on {site.name} runs directly inside your browser using built-in Web APIs such as Canvas,
-          OffscreenCanvas, Web Workers and plain JavaScript. The files, figures and settings you enter are never uploaded
-          to a processing server, never queued on someone else&apos;s machine, and never stored on remote disks.
+          Nowhere. Your browser opens the file, does the work and saves the result on your device. {site.name} has no server
+          that receives files.
         </p>
         <p>
-          Because there is no upload step or server queue, even batch operations remain fast and free without sign-ups,
-          watermarks, or artificial daily file limits.
+          That also means there is no account, no watermark and no daily limit. The limit is your own device: a very long GIF
+          or a very large picture can run slowly on an old phone.
         </p>
         <h2>Who builds this site</h2>
         <p>
@@ -156,10 +151,10 @@ export function AboutPageView({ site, locale = "en" }: { site: SiteConfig; local
         <h2>Languages and accessibility</h2>
         <p>
           {site.i18n?.locales && site.i18n.locales.length > 1
-            ? `Tools are built around readable controls, high-contrast light and dark themes, keyboard navigation, and translations for ${site.i18n.locales
+            ? `Tools are built around readable controls, high-contrast text, keyboard navigation, and translations for ${site.i18n.locales
                 .map((code) => LOCALES.find((l) => l.code === code)?.nativeName ?? code)
                 .join(", ")}.`
-            : "Tools are built around readable controls, high-contrast light and dark themes, keyboard navigation and screen-reader labels. The site is published in English first, and a language is added only after every page has been translated and reviewed."}
+            : "Tools are built around readable controls, high-contrast text, keyboard navigation and screen-reader labels. The site is published in English first, and a language is added only after every page has been translated and reviewed."}
         </p>
       </PageShell>
     </>
@@ -179,15 +174,14 @@ export function ContactPageView({ site, locale = "en" }: { site: SiteConfig; loc
       />
       <PageShell
         site={site}
-        eyebrow="Contact"
         title={`Contact ${site.name}`}
-        intro="No web forms or third-party ticketing trackers. Reach the maker directly by email or public developer profiles."
+        intro={`${OWNER.name} runs this site and answers the email.`}
         trail={[{ name: "Contact", path: "contact" }]}
         locale={locale}
       >
-        <h2>Direct contact details</h2>
+        <h2>Email and profiles</h2>
         <p>
-          Write to {OWNER.name} with bug reports, broken portal size presets, tool ideas, privacy inquiries, or
+          Write to {OWNER.name} with bug reports, outdated sizes, tool ideas, privacy inquiries, or
           sponsorship questions:
         </p>
         <OwnerLinksList />
@@ -214,7 +208,6 @@ export function PrivacyPolicyView({
   return (
     <PageShell
       site={site}
-      eyebrow="Legal"
       title={`Privacy Policy - ${site.name}`}
       intro="Your files never leave your browser. Here is a plain-language summary of what stays on your device and what optional analytics collect."
       trail={[{ name: "Privacy Policy", path: "privacy-policy" }]}
@@ -228,21 +221,18 @@ export function PrivacyPolicyView({
         All tools on {site.name} process data locally in your web browser. Inputs are never uploaded to our
         servers, and Google Analytics never receives file names, the figures you type, or the contents of anything you open.
       </p>
-      <h2>2. Browser localStorage</h2>
+      <h2>2. Nothing is saved between visits</h2>
       <p>
-        Tool settings, recent presets, and locale preferences are saved in your browser&apos;s <code>localStorage</code>{" "}
-        so you do not have to re-enter them every visit. You can clear stored settings using the &ldquo;Reset to
-        defaults&rdquo; / &ldquo;Clear saved data&rdquo; control inside each tool or through your browser&apos;s site data
-        settings.
+        The tools do not save your settings, pictures or styles. Each tool starts fresh when you open or refresh its page.
       </p>
       <h2>3. Cookies and Google Analytics 4</h2>
       <p>
-        By default, analytics storage stays denied until you click &ldquo;Accept analytics&rdquo; in the consent banner.
+        No Google script loads until you click &ldquo;Accept analytics&rdquo; in the consent banner.
         One first-party cookie (<code>tk_consent</code>) remembers your consent decision. See the{" "}
-        <Link href={p("/cookie-policy/", locale)}>Cookie Policy</Link> for the full table of cookies and storage keys.
+        <Link href={p("/cookie-policy/", locale)}>Cookie Policy</Link> for the full table of cookies.
       </p>
       <p>
-        When consented and enabled, Google Analytics 4 collects anonymous, aggregated usage telemetry such as pages
+        If you accept, Google Tag Manager loads Google Analytics 4, which collects anonymous, aggregated usage telemetry such as pages
         viewed, approximate country, device and browser type, and which tool categories are used. Google processes this
         data under{" "}
         <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
@@ -285,13 +275,11 @@ export function CookiePolicyView({
   lastUpdated?: string;
   locale?: string;
 }) {
-  const keys = site.extendedPages?.localStorageKeys ?? [];
   return (
     <PageShell
       site={site}
-      eyebrow="Legal"
       title={`Cookie Policy - ${site.name}`}
-      intro="Every cookie and browser localStorage key used on this site, its purpose, provider, and retention period."
+      intro="Every cookie used on this site, its purpose, provider, and retention period."
       trail={[{ name: "Cookie Policy", path: "cookie-policy" }]}
       locale={locale}
     >
@@ -328,44 +316,11 @@ export function CookiePolicyView({
           </tr>
         </tbody>
       </table>
-      <h2>Browser localStorage keys</h2>
+      <h2>Browser storage</h2>
       <p>
-        Settings stored in <code>localStorage</code> never leave your device and stay until you reset the tool or clear
-        browser site data.
+        The tools store nothing in <code>localStorage</code>. Your settings and files are gone when you refresh or close the
+        page.
       </p>
-      <table>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Provider</th>
-            <th>Purpose</th>
-            <th>Duration</th>
-          </tr>
-        </thead>
-        <tbody>
-          {keys.length > 0 ? (
-            keys.map((item) => (
-              <tr key={item.key}>
-                <td>
-                  <code>{item.key}</code>
-                </td>
-                <td>First party (on-device)</td>
-                <td>{item.purpose}</td>
-                <td>Until cleared</td>
-              </tr>
-            ))
-          ) : (
-            <tr>
-              <td>
-                <code>&lt;tool&gt; settings</code>
-              </td>
-              <td>First party (on-device)</td>
-              <td>Saves your most recent slider, format, and option selections locally.</td>
-              <td>Until cleared</td>
-            </tr>
-          )}
-        </tbody>
-      </table>
     </PageShell>
   );
 }
@@ -382,10 +337,9 @@ export function TermsPageView({
   return (
     <PageShell
       site={site}
-      eyebrow="Legal"
-      title={`Terms of Use - ${site.name}`}
-      intro="Clear, straightforward terms for using free browser-based tools on this site."
-      trail={[{ name: "Terms of Use", path: "terms" }]}
+      title={`Terms and Conditions - ${site.name}`}
+      intro="The terms for using the tools on this site."
+      trail={[{ name: "Terms and Conditions", path: "terms" }]}
       locale={locale}
     >
       <p>
@@ -398,13 +352,13 @@ export function TermsPageView({
       </p>
       <h2>2. Acceptable use</h2>
       <p>
-        You may use the tools on your own files, figures or text, or on material you have the right to use. You must not
+        You may use the tools on your own files or on material you have the right to use. You keep all rights in the files
+        you add and in the pictures, GIFs and videos you export, and you may use them commercially. You must not
         use automated scraping or abusive traffic against site hosting, or attempt to interfere with service availability.
       </p>
       <h2>3. Limitation of liability</h2>
       <p>
-        Always check important outputs (especially money figures, official documents, medical or legal information, and
-        print-ready files) before relying on them. To the maximum extent permitted by law, {OWNER.name} and {site.name} are
+        Always check exported files, especially print-ready ones, before relying on them. To the maximum extent permitted by law, {OWNER.name} and {site.name} are
         not liable for indirect or consequential loss arising from use of client-side outputs.
       </p>
       <h2>4. Third-party sponsor links</h2>
@@ -439,9 +393,8 @@ export function DisclaimerPageView({
   return (
     <PageShell
       site={site}
-      eyebrow="Legal"
-      title={`Accuracy Disclaimer - ${site.name}`}
-      intro="Important notes when using automated browser calculations, estimates or official portal presets."
+      title={`Disclaimer - ${site.name}`}
+      intro="What to check before you publish, send or print something made here."
       trail={[{ name: "Disclaimer", path: "disclaimer" }]}
       locale={locale}
     >
@@ -449,21 +402,21 @@ export function DisclaimerPageView({
         <strong>Last updated:</strong> {formatLocaleDate(lastUpdated, locale)}
       </p>
       <p>
-        {site.name} provides calculators, converters and reference helpers as convenience tools. Results are estimates
-        based on the inputs and assumptions you supply. They are not investment, tax, legal, medical or engineering advice,
-        and they do not replace a qualified professional or the official rules of a bank, broker, regulator or public body.
+        {site.name} edits and converts pictures, GIFs and videos inside your browser. The result depends on your browser, your
+        device and the file you start with, so colours, sharpness and file size can differ from one device to another. Open
+        every export and check it before you rely on it.
       </p>
       <p>
-        Rates, limits, fees and specifications change. Where a tool shows a tax rate, a levy or an official limit, check the
-        date shown and confirm the current figure with the source before you act on it. A projection is not a promise, and a
-        past return is not a guide to a future one.
+        Social networks and stores change their picture sizes and upload limits without notice. The sizes here are a
+        starting point. Confirm the current requirement with the platform before a paid campaign or a print run.
       </p>
       <p>
-        Always check important outputs before submitting an application, filing a return, placing a trade or printing a
-        document. Use of a preset does not guarantee that a bank, broker, portal or authority will accept the result.
+        Mockups are for illustration. Do not use the social post, browser or device mockups to pass off an invented post, page
+        or message as real. Product and platform names belong to their owners, and using them here does not imply that they
+        endorse this site. Only edit pictures and videos that you own or have permission to use.
       </p>
       <p>
-        If you spot an outdated rule, rate or specification, please let {OWNER.name} know via <OwnerEmail />.
+        If you spot an outdated size or a wrong statement, please let {OWNER.name} know via <OwnerEmail />.
       </p>
     </PageShell>
   );
@@ -473,22 +426,20 @@ export function SponsorsPageView({ site, locale = "en" }: { site: SiteConfig; lo
   return (
     <PageShell
       site={site}
-      eyebrow="Sponsors"
       title={`Sponsor ${site.name}`}
-      intro={`Support free, privacy-first tools built by ${OWNER.name} and reach visitors actively using practical browser tools.`}
+      intro={`Your link beside every tool on ${site.name}, for as long as you sponsor it.`}
       trail={[{ name: "Sponsors", path: "sponsors" }]}
       locale={locale}
     >
-      <h2>Why sponsor {site.name}</h2>
+      <h2>What you get</h2>
       <p>
-        Every tool page displays a clean, non-intrusive 5-slot sponsor list beside the workspace on desktop and directly
-        below it on mobile. There are no popups, programmatic ad scripts, or third-party tracking pixels inside the
-        sponsor cards.
+        Your name, logo and a short line of text appear on every tool page: next to the how-to text on desktop, and under it on mobile. There are five
+        places in total. There are no popups, ad scripts or tracking pixels in the sponsor list.
       </p>
       <SponsorList sponsorsHref={p("/sponsors/", locale)} />
-      <h2>How to reserve a slot</h2>
+      <h2>How to book</h2>
       <p>
-        Sponsor slots are billed directly with no ad network middleman. Email <OwnerEmail /> with your brand name, target
+        You deal with {OWNER.name} directly, not an ad network. Email <OwnerEmail /> with your brand name, target
         URL, and short tagline (up to 60 characters).
       </p>
     </PageShell>
@@ -508,9 +459,8 @@ export function BlogIndexView({
   return (
     <PageShell
       site={site}
-      eyebrow="Blog"
-      title={`${site.name} Guides & Notes`}
-      intro="Practical walkthroughs, measured examples and real troubleshooting steps for everyday browser tools."
+      title="Guides"
+      intro="How to get good results with collages, GIFs and screenshots, with sizes and measured examples."
       trail={[{ name: "Blog", path: "blog" }]}
       locale={locale}
     >
@@ -525,11 +475,6 @@ export function BlogIndexView({
               <Link href={p(`/blog/${post.slug}/`, locale)}>{post.title}</Link>
             </h2>
             <p>{post.description}</p>
-            <p>
-              <Link href={p(`/blog/${post.slug}/`, locale)} className="tk-btn tk-btn-ghost tk-btn-sm">
-                Read guide: {post.title}
-              </Link>
-            </p>
           </article>
         ))}
       </div>
@@ -579,7 +524,7 @@ export function BlogPostView({
               <li aria-current="page">{post.title}</li>
             </ol>
           </nav>
-          <p className="tk-eyebrow">
+          <p className="tk-blog-meta">
             Published <time dateTime={post.datePublished}>{formatLocaleDate(post.datePublished, locale)}</time> - Updated{" "}
             <time dateTime={post.dateModified}>{formatLocaleDate(post.dateModified, locale)}</time>
           </p>
@@ -628,11 +573,10 @@ export function NotFoundView({ site, locale = "en" }: { site: SiteConfig; locale
   const topTools = liveTools(site).slice(0, 6);
   return (
     <div className="tk-section tk-wrap tk-prose">
-      <p className="tk-eyebrow">404</p>
       <h1>Page not found</h1>
       <p>
         That URL does not exist on {site.name}. Return to the <Link href={p("/", locale)}>home page</Link> or jump
-        straight to one of the popular tools below:
+        to one of these tools:
       </p>
       <div className="tk-related-grid">
         {topTools.map((t) => (

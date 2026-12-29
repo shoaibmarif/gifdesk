@@ -238,7 +238,7 @@ The sites use **Google Analytics 4**, **cookies** and **localStorage**. Visitors
 
 **Shared setup (build once in the packages):**
 
-- **One GA4 data stream per site** (owner decision). Each site has its own measurement ID in `site.config.ts` as `analytics: { gaId: "G-XXXXXXX" }`. The shared loader in `packages/core/src/analytics.ts` reads it. When `gaId` is missing or still a placeholder, no analytics code loads at all. The owner will supply the IDs later.
+- **One Google Tag Manager container per site** (owner decision). Its ID is in `site.config.ts` as `analytics: { gtmId: "GTM-XXXXXXX" }`, and `shared/ui/ConsentBanner.tsx` loads it after the visitor accepts. GA4 is set up inside the container. When `gtmId` is missing or a placeholder, no analytics code loads.
 - `<ConsentBanner />` in `packages/ui` is a small client component shown on the first visit. It has "Accept analytics", "Decline" and a "Cookie policy" link. Both buttons have equal weight: no pre-ticked boxes and no dark patterns. The choice is saved in a first-party cookie, `tk_consent`, for 12 months. The footer's "Cookie settings" link reopens it.
 - Use **Google Consent Mode v2**. Load `gtag.js` with `next/script` and `strategy="afterInteractive"`. Set the defaults to `analytics_storage: "denied"`, `ad_storage: "denied"`, `ad_user_data: "denied"` and `ad_personalization: "denied"`. Switch only `analytics_storage` to `"granted"` when the visitor accepts. Advertising signals stay off.
 - Turn off Google Signals and ad personalisation in the GA4 property, and set data retention to 14 months.

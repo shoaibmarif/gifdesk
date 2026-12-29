@@ -1,4 +1,4 @@
-/** Privacy-first GA4 + Consent Mode v2 helpers (Part A10). */
+/** Privacy-first Tag Manager + Consent Mode v2 helpers (Part A10). */
 
 export const CONSENT_COOKIE = "tk_consent";
 export const CONSENT_MAX_AGE_SECONDS = 365 * 24 * 60 * 60;
@@ -14,11 +14,9 @@ export type AnalyticsEvent =
   | { name: "sponsor_click"; params: { sponsor: string } }
   | { name: "blog_read"; params: { post: string } };
 
-/** True when a real GA4 measurement ID is configured (placeholders stay inert). */
-export function isActiveGaId(gaId?: string): gaId is string {
-  if (!gaId) return false;
-  const trimmed = gaId.trim();
-  return /^G-[A-Z0-9]+$/i.test(trimmed) && !/^G-X+$/i.test(trimmed);
+/** True when a real Tag Manager container ID is configured (placeholders stay inert). */
+export function isActiveGtmId(gtmId?: string): gtmId is string {
+  return !!gtmId && /^GTM-[A-Z0-9]+$/.test(gtmId) && !/^GTM-X+$/.test(gtmId);
 }
 
 export function readConsentCookie(cookieHeader?: string): ConsentChoice | null {

@@ -18,6 +18,18 @@ export type RenderedNavGroup = {
 
 const MENU_EVENT = "tk:menu-open";
 
+const trimSlash = (path: string) => path.replace(/\/+$/, "");
+
+/** A plain header link that is marked while its section is open. */
+export function HeaderLink({ href, children }: { href: string; children: string }) {
+  const isCurrent = `${trimSlash(usePathname())}/`.startsWith(`${trimSlash(href)}/`);
+  return (
+    <Link href={href} className={isCurrent ? "tk-header-link is-current" : "tk-header-link"}>
+      {children}
+    </Link>
+  );
+}
+
 export function NavToolbar({ groups }: { groups: RenderedNavGroup[] }) {
   const pathname = usePathname();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -63,15 +75,28 @@ export function NavToolbar({ groups }: { groups: RenderedNavGroup[] }) {
     <div ref={rootRef} className="tk-wrap tk-toolbar-row tk-toolbar-grouped">
       {groups.map((group, idx) => {
         const isOpen = openIndex === idx;
+        const isCurrent = (t: NavGroupTool) => trimSlash(t.href) === trimSlash(pathname);
         const isWide = group.items.length >= 6;
         return (
-          <div key={group.label} className="tk-nav-group">
+          <div
+            key={group.label}
+            className="tk-nav-group"
+            onPointerEnter={(e) => {
+              if (e.pointerType === "mouse") setOpenIndex(idx);
+            }}
+            onPointerLeave={(e) => {
+              if (e.pointerType === "mouse") setOpenIndex(null);
+            }}
+          >
             <button
               type="button"
-              className={isOpen ? "tk-nav-trigger is-open" : "tk-nav-trigger"}
+              className={`tk-nav-trigger${isOpen ? " is-open" : ""}${group.items.some(isCurrent) ? " is-current" : ""}`}
               aria-expanded={isOpen}
               aria-controls={`${id}-panel-${idx}`}
-              onClick={() => toggleGroup(idx)}
+              onClick={(e) => {
+                // A mouse has already opened the menu by hovering; a click must not shut it.
+                if ((e.nativeEvent as PointerEvent).pointerType !== "mouse" || !isOpen) toggleGroup(idx);
+              }}
             >
               <span>{group.label}</span>
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="tk-nav-caret">
@@ -83,7 +108,7 @@ export function NavToolbar({ groups }: { groups: RenderedNavGroup[] }) {
                 <ul>
                   {group.items.map((t) => (
                     <li key={t.slug}>
-                      <Link href={t.href} onClick={() => setOpenIndex(null)}>
+                      <Link href={t.href} aria-current={isCurrent(t) ? "page" : undefined} onClick={() => setOpenIndex(null)}>
                         <strong>{t.name}</strong>
                         <span>{t.description}</span>
                       </Link>

@@ -39,7 +39,7 @@ const site: SiteConfig = {
 
 test("home page uses site title, canonical root, keywords, and OG image", () => {
   const m = pageMetadata(site);
-  assert.equal(m.title, "Image Tools – Convert images in your browser");
+  assert.equal(m.title, "Image Tools - Convert images in your browser");
   assert.equal(m.alternates?.canonical, "https://imgshrink.netlify.app/");
   assert.deepEqual(m.keywords, ["image converter", "png to jpg"]);
   assert.equal(m.openGraph?.locale, "en_US");
@@ -48,7 +48,7 @@ test("home page uses site title, canonical root, keywords, and OG image", () => 
       url: "https://imgshrink.netlify.app/og/home.png",
       width: 1200,
       height: 630,
-      alt: "Image Tools – Convert images in your browser",
+      alt: "Image Tools - Convert images in your browser",
     },
   ]);
   assert.equal((m.twitter as { card?: string })?.card, "summary_large_image");
@@ -57,7 +57,7 @@ test("home page uses site title, canonical root, keywords, and OG image", () => 
 
 test("tool page uses tool title, trailing-slash canonical, and tool OG image", () => {
   const m = pageMetadata(site, "compress");
-  assert.equal(m.title, "Image Compressor – Image Tools");
+  assert.equal(m.title, "Image Compressor - Image Tools");
   assert.equal(m.description, "Make images smaller");
   assert.equal(m.alternates?.canonical, "https://imgshrink.netlify.app/compress/");
   assert.equal(ogImageUrl(site, "compress"), "https://imgshrink.netlify.app/og/compress.png");

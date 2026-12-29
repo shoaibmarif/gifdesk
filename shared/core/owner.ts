@@ -3,9 +3,10 @@ export const OWNER = {
   name: "Shoaib Arif",
   email: "shoaibmuhammadarif@gmail.com",
   role: "Software Engineer & Independent Tool Maker",
-  bio: "Builds fast, privacy-first browser tools where every file stays on your own device without uploads or accounts.",
+  bio: "Shoaib builds small tools that run in the browser.",
   links: {
     github: "https://github.com/shoaibmarif",
+    repo: "https://github.com/shoaibmarif/gifdesk",
     linkedin: "https://www.linkedin.com/in/shoaibmarif/",
     portfolio: "https://shoaibarif.vercel.app/",
   },

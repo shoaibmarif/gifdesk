@@ -2,19 +2,17 @@ import Link from "next/link";
 import { SPONSOR_SLOTS, SPONSORS } from "#shared/core";
 import { SponsorOutboundLink } from "./SponsorLink.tsx";
 
-/** Sticky sidebar / below-tool 5-slot sponsor list rendered on the server (Part A4). */
+/** Sidebar / below-tool sponsor list: the current sponsors, plus one open slot while any is free. */
 export function SponsorList({
   heading = "Sponsors",
   placeholderText = "Your brand here",
-  placeholderSubtext = "Support free privacy tools",
   sponsorsHref = "/sponsors/",
 }: {
   heading?: string;
   placeholderText?: string;
-  placeholderSubtext?: string;
   sponsorsHref?: string;
 }) {
-  const slots = Array.from({ length: SPONSOR_SLOTS }, (_, i) => SPONSORS[i] ?? null);
+  const sponsors = SPONSORS.slice(0, SPONSOR_SLOTS);
 
   return (
     <aside className="tk-sponsors" aria-labelledby="tk-sponsors-heading">
@@ -25,35 +23,27 @@ export function SponsorList({
         </Link>
       </div>
       <ul className="tk-sponsor-items">
-        {slots.map((s, idx) =>
-          s ? (
-            <li key={s.name} className="tk-sponsor-item is-active">
-              <SponsorOutboundLink href={s.url} sponsorName={s.name}>
-                {s.logo && (
-                  <img
-                    src={s.logo}
-                    alt={`${s.name} logo`}
-                    width={s.width ?? 28}
-                    height={s.height ?? 28}
-                    loading="lazy"
-                  />
-                )}
-                <span className="tk-sponsor-copy">
-                  <strong>{s.name}</strong>
-                  {s.tagline && <small>{s.tagline}</small>}
-                </span>
-              </SponsorOutboundLink>
-            </li>
-          ) : (
-            <li key={`slot-${idx}`} className="tk-sponsor-item is-open">
-              <Link href={sponsorsHref}>
-                <span className="tk-sponsor-copy">
-                  <strong>{placeholderText}</strong>
-                  <small>{placeholderSubtext}</small>
-                </span>
-              </Link>
-            </li>
-          ),
+        {sponsors.map((s) => (
+          <li key={s.name} className="tk-sponsor-item is-active">
+            <SponsorOutboundLink href={s.url} sponsorName={s.name}>
+              {s.logo && (
+                <img src={s.logo} alt={`${s.name} logo`} width={s.width ?? 28} height={s.height ?? 28} loading="lazy" />
+              )}
+              <span className="tk-sponsor-copy">
+                <strong>{s.name}</strong>
+                {s.tagline && <small>{s.tagline}</small>}
+              </span>
+            </SponsorOutboundLink>
+          </li>
+        ))}
+        {sponsors.length < SPONSOR_SLOTS && (
+          <li className="tk-sponsor-item is-open">
+            <Link href={sponsorsHref}>
+              <span className="tk-sponsor-copy">
+                <strong>{placeholderText}</strong>
+              </span>
+            </Link>
+          </li>
         )}
       </ul>
     </aside>

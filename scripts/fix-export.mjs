@@ -51,7 +51,7 @@ if (existsSync(configPath)) {
   const mod = await import(`data:text/javascript;base64,${Buffer.from(outputText, "utf8").toString("base64")}`);
   const site = mod.site;
   if (site && Array.isArray(site.tools)) {
-    const accent = site.theme?.accent ?? "#ffc727";
+    const accent = "#ffffff"; // the card is black, so the black site accent would not show
     const ogDir = join(out, "og");
     mkdirSync(ogDir, { recursive: true });
     for (const tool of site.tools) {

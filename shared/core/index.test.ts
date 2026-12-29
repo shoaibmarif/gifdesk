@@ -14,7 +14,7 @@ import {
 test("formatNumber, valid, toCsv", () => {
   assert.equal(formatNumber(1234567.891), "1,234,567.89");
   assert.equal(formatNumber(2.5, 0), "3");
-  assert.equal(formatNumber(NaN), "—");
+  assert.equal(formatNumber(NaN), "-");
   assert.equal(valid(1, 0, -2), true);
   assert.equal(valid(1, NaN), false);
   assert.equal(
@@ -79,15 +79,15 @@ test("acceptMatches filters by extension, wildcard MIME, and exact MIME", () => 
   assert.equal(acceptMatches({ name: "a.bin", type: "" }, undefined), true);
 });
 
-import { OWNER, SPONSORS, SPONSOR_SLOTS, createTranslator, formatLocaleBytes, isActiveGaId, isRtlLocale } from "./index.ts";
+import { OWNER, SPONSORS, SPONSOR_SLOTS, createTranslator, formatLocaleBytes, isActiveGtmId, isRtlLocale } from "./index.ts";
 
 test("owner, sponsors, analytics, and i18n helpers", () => {
   assert.equal(OWNER.name, "Shoaib Arif");
   assert.equal(SPONSOR_SLOTS, 5);
   assert.equal(SPONSORS[0].url, "https://toolenhancer.com/");
-  assert.equal(isActiveGaId(undefined), false);
-  assert.equal(isActiveGaId("G-XXXXXXX"), false);
-  assert.equal(isActiveGaId("G-12345ABCD"), true);
+  assert.equal(isActiveGtmId(undefined), false);
+  assert.equal(isActiveGtmId("GTM-XXXXXXX"), false);
+  assert.equal(isActiveGtmId("GTM-12345ABC"), true);
   assert.equal(isRtlLocale("ur"), true);
   assert.equal(isRtlLocale("ar"), true);
   assert.equal(isRtlLocale("hi"), false);

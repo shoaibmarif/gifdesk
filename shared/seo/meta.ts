@@ -38,11 +38,6 @@ export type SiteNavGroup = {
   slugs: string[];
 };
 
-export type LocalStorageDoc = {
-  key: string;
-  purpose: string;
-};
-
 export type SiteConfig = {
   name: string;
   tagline: string;
@@ -56,8 +51,8 @@ export type SiteConfig = {
   locale?: string;
   /** Brand colour for this project (buttons, accents). Must be light enough for black text. */
   theme?: { accent: string; accent2?: string; ink?: string };
-  /** GA4 config (measurement ID stays inert if omitted or placeholder). */
-  analytics?: { gaId?: string };
+  /** Google Tag Manager container (stays inert if omitted or placeholder). */
+  analytics?: { gtmId?: string };
   /** Layout archetype from docs/BRAND_REGISTRY.md. */
   layout?: "studio" | "split" | "stacked" | "dashboard" | "wizard" | "canvas" | "reference" | "sidebar" | "magazine" | "console";
   /** Optional grouped tool menu for sites with many tools. */
@@ -72,7 +67,6 @@ export type SiteConfig = {
     legal?: boolean;
     sponsors?: boolean;
     disclaimer?: boolean;
-    localStorageKeys?: LocalStorageDoc[];
     lastUpdated?: string;
   };
 };
@@ -172,7 +166,7 @@ export function pageMetadata(
   },
 ): Metadata {
   const tool = site.tools.find((t) => t.slug === slug);
-  const sep = site.extendedPages ? " - " : " – ";
+  const sep = " - ";
   const defaultTitle = tool && slug ? `${tool.name}${sep}${site.name}` : `${site.name}${sep}${site.tagline}`;
   const title = opts?.title ?? defaultTitle;
   const description = opts?.description ?? tool?.description ?? site.description;

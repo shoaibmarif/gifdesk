@@ -1,20 +1,19 @@
 import "#shared/ui/styles.css";
-import type { CSSProperties, ReactNode } from "react";
-import { Inter, Poppins } from "next/font/google";
+import "./theme.css";
+import type { ReactNode } from "react";
+import { Poppins } from "next/font/google";
 import { SiteLayout } from "#shared/ui";
 import { site } from "../site.config";
 
 // Downloaded at build time and served from this site (no request to Google at runtime).
-const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-const display = Poppins({ subsets: ["latin"], weight: ["700", "800"], variable: "--font-display", display: "swap" });
-
-// Set on <html> so the derived hover/soft colours in styles.css follow this project's colour.
-const theme = site.theme ? ({ "--tk-brand": site.theme.accent } as CSSProperties) : undefined;
+// `subsets` only picks what is preloaded; the other alphabets still load when a page needs them.
+const body = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-body", display: "swap" });
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${body.variable} ${display.variable}`} style={theme}>
+    <html lang="en" data-theme="light" className={body.variable}>
       <body>
+        <link rel="alternate" type="application/rss+xml" title={`${site.name} Blog`} href="/blog/rss.xml" />
         <SiteLayout site={site}>{children}</SiteLayout>
       </body>
     </html>

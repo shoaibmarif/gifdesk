@@ -9,6 +9,7 @@ import {
   useId,
   useRef,
   useState,
+  type CSSProperties,
   type ReactNode,
 } from "react";
 import { useClipboard } from "./hooks.ts";
@@ -225,6 +226,7 @@ export function Slider({
         step={step}
         value={value}
         className="tk-range"
+        style={{ "--p": (value - min) / (max - min || 1) } as CSSProperties}
         onChange={(e) => onChange(Number(e.target.value))}
       />
       {hint && <span className="tk-field-hint">{hint}</span>}
@@ -418,7 +420,7 @@ export function LazyLoaderBanner({
           <Spinner size={18} label={`Loading ${name}`} />
           <span>
             Downloading {name}
-            {sizeLabel ? ` (${sizeLabel})` : ""} — cached in your browser for future use…
+            {sizeLabel ? ` (${sizeLabel})` : ""} - cached in your browser for future use…
           </span>
         </>
       )}

@@ -6,7 +6,7 @@ export {
   CONSENT_MAX_AGE_SECONDS,
   OPEN_CONSENT_EVENT,
   applyConsentMode,
-  isActiveGaId,
+  isActiveGtmId,
   openConsentSettings,
   readConsentCookie,
   trackEvent,
@@ -30,9 +30,9 @@ export {
   type MessageValue,
 } from "./i18n.ts";
 
-/** 1234567.891 -> "1,234,567.89". Non-finite numbers show as "—". */
+/** 1234567.891 -> "1,234,567.89". Non-finite numbers show as "-". */
 export function formatNumber(n: number, digits = 2): string {
-  if (!Number.isFinite(n)) return "—";
+  if (!Number.isFinite(n)) return "-";
   return n.toLocaleString("en-US", { maximumFractionDigits: digits });
 }
 
