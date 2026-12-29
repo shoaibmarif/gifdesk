@@ -21,7 +21,7 @@ There are 25 projects. Their identities are fixed in `docs/BRAND_REGISTRY.md`, s
 | `apps/<slug>/app/` and `lib/` | What is really built. Skim the components to confirm features and spot gaps. |
 | `catalog/projects.json` | Project name, live domain and category. The domain may differ from the folder: csvtoolkit is csvbench, jsonstudio is jsonbench, fileconvertly is fileconvertlab. |
 | `docs/BRAND_REGISTRY.md` | Your project's identity: heading font, body font, brand colour, tone, layout archetype and logo motif. |
-| `docs/PROJECT_RULES.md` | Shared site rules: owner contact, sponsor list, analytics and consent, legal pages, blog rules, banned phrases. Reference them; do not copy them in full. |
+| `docs/PROJECT_RULES.md` | Shared site rules: owner contact, sponsor list, analytics, legal pages, blog rules, banned phrases. Reference them; do not copy them in full. |
 | `node_modules/next/dist/compiled/@next/font/dist/google/font-data.json` | Font subsets, for example whether a font has Cyrillic. |
 | `apps/<sister>/README.md` for the other projects in your category | Read whichever are already written, so yours clearly differs. |
 

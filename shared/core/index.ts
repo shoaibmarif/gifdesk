@@ -2,17 +2,9 @@ export { zipBlobs } from "./zip.ts";
 export { OWNER } from "./owner.ts";
 export { SPONSORS, SPONSOR_SLOTS, type Sponsor } from "./sponsors.ts";
 export {
-  CONSENT_COOKIE,
-  CONSENT_MAX_AGE_SECONDS,
-  OPEN_CONSENT_EVENT,
-  applyConsentMode,
   isActiveGtmId,
-  openConsentSettings,
-  readConsentCookie,
   trackEvent,
-  writeConsentCookie,
   type AnalyticsEvent,
-  type ConsentChoice,
 } from "./analytics.ts";
 export {
   LOCALES,

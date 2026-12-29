@@ -10,7 +10,6 @@ import {
   type SiteConfig,
 } from "#shared/seo";
 import { BlogReadTracker } from "./BlogReadTracker.tsx";
-import { CookieSettingsButton } from "./ConsentBanner.tsx";
 import { OwnerEmail } from "./OwnerEmail.tsx";
 import { SponsorList } from "./SponsorList.tsx";
 
@@ -209,7 +208,7 @@ export function PrivacyPolicyView({
     <PageShell
       site={site}
       title={`Privacy Policy - ${site.name}`}
-      intro="Your files never leave your browser. Here is a plain-language summary of what stays on your device and what optional analytics collect."
+      intro="Your files never leave your browser. Here is a plain-language summary of what stays on your device and what Google Analytics collects."
       trail={[{ name: "Privacy Policy", path: "privacy-policy" }]}
       locale={locale}
     >
@@ -227,19 +226,17 @@ export function PrivacyPolicyView({
       </p>
       <h2>3. Cookies and Google Analytics 4</h2>
       <p>
-        No Google script loads until you click &ldquo;Accept analytics&rdquo; in the consent banner.
-        One first-party cookie (<code>tk_consent</code>) remembers your consent decision. See the{" "}
+        Google Tag Manager loads on every page and starts Google Analytics 4, which sets cookies in your browser. See the{" "}
         <Link href={p("/cookie-policy/", locale)}>Cookie Policy</Link> for the full table of cookies.
       </p>
       <p>
-        If you accept, Google Tag Manager loads Google Analytics 4, which collects anonymous, aggregated usage telemetry such as pages
+        Google Analytics collects anonymous, aggregated usage telemetry such as pages
         viewed, approximate country, device and browser type, and which tool categories are used. Google processes this
         data under{" "}
         <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
           Google&apos;s Privacy Policy
         </a>
-        . You can decline in the consent banner, change your choice at any time via the{" "}
-        <CookieSettingsButton label="Cookie settings" /> control in the footer, or use the{" "}
+        . To opt out, block or delete cookies in your browser settings, or use the{" "}
         <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">
           Google Analytics Opt-out Browser Add-on
         </a>
@@ -284,8 +281,7 @@ export function CookiePolicyView({
       locale={locale}
     >
       <p>
-        <strong>Last updated:</strong> {formatLocaleDate(lastUpdated, locale)} -{" "}
-        <CookieSettingsButton label="Change your cookie choice" />
+        <strong>Last updated:</strong> {formatLocaleDate(lastUpdated, locale)}
       </p>
       <h2>Cookies</h2>
       <table>
@@ -300,22 +296,17 @@ export function CookiePolicyView({
         <tbody>
           <tr>
             <td>
-              <code>tk_consent</code>
-            </td>
-            <td>First party ({site.name})</td>
-            <td>Remembers whether you accepted or declined optional analytics cookies.</td>
-            <td>12 months</td>
-          </tr>
-          <tr>
-            <td>
               <code>_ga</code>, <code>_ga_&lt;ID&gt;</code>
             </td>
             <td>Google Analytics 4</td>
-            <td>Measures aggregate page views and tool completion counts only when analytics consent is granted.</td>
+            <td>Measures aggregate page views and tool completion counts.</td>
             <td>Up to 2 years</td>
           </tr>
         </tbody>
       </table>
+      <p>
+        You can block or delete these cookies in your browser settings at any time. The tools keep working without them.
+      </p>
       <h2>Browser storage</h2>
       <p>
         The tools store nothing in <code>localStorage</code>. Your settings and files are gone when you refresh or close the

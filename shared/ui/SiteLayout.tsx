@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { OWNER } from "#shared/core";
 import { liveTools, localizedPath, relatedProjects, type SiteConfig } from "#shared/seo";
 import { ComingSoon } from "./ComingSoon.tsx";
-import { ConsentBanner, CookieSettingsButton } from "./ConsentBanner.tsx";
+import { GoogleTag } from "./GoogleTag.tsx";
 import { Icon } from "./icons.tsx";
 import { FooterLocaleLinks, HeaderLocaleSwitcher } from "./LocaleSwitcher.tsx";
 import { NavToolbar } from "./NavToolbar.tsx";
@@ -186,9 +186,6 @@ export function SiteLayout({
                     <Link href={href("cookie-policy", locale)}>Cookie Policy</Link>
                   </li>
                   <li>
-                    <CookieSettingsButton />
-                  </li>
-                  <li>
                     <Link href={href("terms", locale)}>Terms</Link>
                   </li>
                   {ext.disclaimer && (
@@ -239,7 +236,7 @@ export function SiteLayout({
         </div>
       </footer>
 
-      {ext && <ConsentBanner gtmId={site.analytics?.gtmId} cookiePolicyHref={href("cookie-policy", locale)} />}
+      <GoogleTag gtmId={site.analytics?.gtmId} />
     </>
   );
 }

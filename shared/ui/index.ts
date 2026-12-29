@@ -1,7 +1,7 @@
 export { SiteLayout } from "./SiteLayout.tsx";
 export { ToolPage, type Step } from "./ToolPage.tsx";
 export { SponsorList } from "./SponsorList.tsx";
-export { ConsentBanner, CookieSettingsButton } from "./ConsentBanner.tsx";
+export { GoogleTag } from "./GoogleTag.tsx";
 export { OwnerEmail } from "./OwnerEmail.tsx";
 export { BlogReadTracker } from "./BlogReadTracker.tsx";
 export {

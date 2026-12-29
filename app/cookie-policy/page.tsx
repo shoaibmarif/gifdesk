@@ -5,7 +5,7 @@ import { site } from "../../site.config";
 export const metadata = staticPageMetadata(site, "cookie-policy", {
   title: "Cookie Policy - GifDesk",
   description:
-    "Every cookie GifDesk uses, what each one does, how long it lasts and how to change your consent choice at any time.",
+    "Every cookie GifDesk uses, what each one does, how long it lasts and how to block or delete them.",
 });
 
 export default function Page() {

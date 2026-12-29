@@ -45,7 +45,7 @@ Build these once as shared components in `packages/ui` and `packages/seo`. Each 
 
 - Files are processed in the browser and never uploaded. Google Analytics never receives file names or file contents.
 - Settings, recent choices and saved work are kept in the browser's localStorage. Say how to clear them.
-- The site uses cookies for Google Analytics (only after consent) and one first-party cookie that remembers the consent choice. Link to `/cookie-policy/` for the full list.
+- The site uses cookies for Google Analytics (no consent banner, owner decision). Link to `/cookie-policy/` for the full list.
 - Google Analytics 4 collects anonymous usage data: pages viewed, approximate country, device and browser type, and which tools are used. Say that Google processes this data, link to Google's privacy policy, and explain how to opt out (decline in the banner, change the choice at any time from the footer link, or use Google's opt-out add-on).
 - No accounts, no sale of personal data, and no advertising profiles.
 - Netlify hosts the site and keeps normal server logs (IP address, user agent, time).
@@ -58,7 +58,7 @@ Whenever cookies, storage keys or analytics change, update the privacy and cooki
 
 **Terms of use: governing law.** The terms are governed by the laws of the Islamic Republic of Pakistan, and disputes go to the courts of Pakistan. Also add one sentence saying this does not remove any mandatory consumer rights a visitor has under the law of their own country. That keeps the terms fair and valid for international visitors. Add the standard clauses: free service provided "as is", no warranty of accuracy, limitation of liability, acceptable use (no illegal content and no automated abuse), sponsor links are third-party, and changes to the terms are dated.
 
-**Footer links on every page:** About, Contact, Privacy Policy, Cookie Policy, Cookie settings (reopens the consent banner), Terms, Disclaimer, Sponsors and Blog, plus the owner's GitHub, LinkedIn and portfolio.
+**Footer links on every page:** About, Contact, Privacy Policy, Cookie Policy, Terms, Disclaimer, Sponsors and Blog, plus the owner's GitHub, LinkedIn and portfolio.
 
 ## A3. Contact and owner details
 
@@ -230,21 +230,19 @@ A tool is done when all of these are true:
 5. It meets the A8 UI rules, and there are no dashes from A6.
 6. `ready: true` is set in `site.config.ts`, with `h1`, `intro`, `keywords`, `related` and `lastModified` filled in.
 7. It was checked by hand in a browser at least once.
-8. Its GA4 events (A10) fire after consent and never before.
+8. Its GA4 events (A10) fire.
 
 ## A10. Analytics, cookies and localStorage
 
-The sites use **Google Analytics 4**, **cookies** and **localStorage**. Visitors come from many countries, including the EU and UK, so analytics must wait for consent.
+The sites use **Google Analytics 4**, **cookies** and **localStorage**. Analytics load on every page without a consent banner (owner decision, 2026-12-29).
 
 **Shared setup (build once in the packages):**
 
-- **One Google Tag Manager container per site** (owner decision). Its ID is in `site.config.ts` as `analytics: { gtmId: "GTM-XXXXXXX" }`, and `shared/ui/ConsentBanner.tsx` loads it after the visitor accepts. GA4 is set up inside the container. When `gtmId` is missing or a placeholder, no analytics code loads.
-- `<ConsentBanner />` in `packages/ui` is a small client component shown on the first visit. It has "Accept analytics", "Decline" and a "Cookie policy" link. Both buttons have equal weight: no pre-ticked boxes and no dark patterns. The choice is saved in a first-party cookie, `tk_consent`, for 12 months. The footer's "Cookie settings" link reopens it.
-- Use **Google Consent Mode v2**. Load `gtag.js` with `next/script` and `strategy="afterInteractive"`. Set the defaults to `analytics_storage: "denied"`, `ad_storage: "denied"`, `ad_user_data: "denied"` and `ad_personalization: "denied"`. Switch only `analytics_storage` to `"granted"` when the visitor accepts. Advertising signals stay off.
+- **One Google Tag Manager container per site** (owner decision). Its ID is in `site.config.ts` as `analytics: { gtmId: "GTM-XXXXXXX" }`, and `shared/ui/GoogleTag.tsx` loads it on every page. GA4 is set up inside the container. When `gtmId` is missing or a placeholder, no analytics code loads.
+- Consent Mode defaults: `analytics_storage` is `"granted"`; `ad_storage`, `ad_user_data` and `ad_personalization` stay `"denied"`.
 - Turn off Google Signals and ad personalisation in the GA4 property, and set data retention to 14 months.
-- The banner must not cause layout shift. Render it fixed at the bottom of the screen, outside the page flow, and never over the tool's download button on mobile.
 
-**Events to send (only after consent):**
+**Events to send:**
 
 | Event | When | Parameters |
 |---|---|---|
@@ -264,9 +262,9 @@ Never send file names, file contents, typed text, email addresses or anything a 
 - Store only settings and the user's own work, never anything sent to a server.
 - List every key in `/cookie-policy/`, with its purpose and how to clear it. Each tool with saved data gets a visible "Clear saved data" control.
 
-**Cookie policy page (`/cookie-policy/`).** Use a table with these columns: name, provider (first party or Google), purpose, and duration. It covers `tk_consent`, the GA4 cookies (`_ga` and `_ga_<ID>`, up to 2 years), and the localStorage keys. Give the date it was last updated.
+**Cookie policy page (`/cookie-policy/`).** Use a table with these columns: name, provider (first party or Google), purpose, and duration. It covers the GA4 cookies (`_ga` and `_ga_<ID>`, up to 2 years), and the localStorage keys. Give the date it was last updated.
 
-**Performance.** The banner and `gtag.js` together must stay out of the critical path: no render-blocking script, and load them only after the page is interactive. Count them in the 150 KB budget check.
+**Performance.** The Google tag must stay out of the critical path: no render-blocking script, and load them only after the page is interactive. Count them in the 150 KB budget check.
 
 ## A11. Every project looks different
 
@@ -344,7 +342,7 @@ The next candidates, if a project's audience calls for them, are Turkish, Japane
 
 **Translations:**
 
-- Shared UI strings (header, footer, sponsor list, consent banner, legal page frames) go in `packages/ui/messages/<locale>.json`. Project strings (tool labels, errors, steps, FAQs, page text) go in `apps/<project>/messages/<locale>.json`.
+- Shared UI strings (header, footer, sponsor list, legal page frames) go in `packages/ui/messages/<locale>.json`. Project strings (tool labels, errors, steps, FAQs, page text) go in `apps/<project>/messages/<locale>.json`.
 - Use a small typed helper in `packages/core`, written in-house, to look strings up with `{placeholders}` and plural rules (`Intl.PluralRules`). Do not add an i18n library without the owner's approval.
 - Missing keys fall back to English at build time, and a check script lists the missing keys. **A language is only published (indexed, in the sitemap and in the switcher) once all of that page's text is translated.** Half-English pages under `/es/` count as duplicate content.
 - Translations must read as if a native speaker wrote them, not as word-for-word machine output:
@@ -356,7 +354,7 @@ The next candidates, if a project's audience calls for them, are Turkish, Japane
 
 **What gets translated:**
 
-- **Translated:** all tool UI and error messages, tool page content (H1, intro, steps, FAQs, related text), the home page, about, contact, sponsors, the consent banner, the cookie policy and the privacy policy.
+- **Translated:** all tool UI and error messages, tool page content (H1, intro, steps, FAQs, related text), the home page, about, contact, sponsors, the cookie policy and the privacy policy.
 - **Terms and disclaimer:** translated, with a line saying the English version prevails if the two differ.
 - **Blog:** the 2 English posts come first. Translate a post only when it can be properly adapted, starting with the languages that fit the topic (for example Urdu and Hindi for a post about exam-form photos). Every translated post is a full, reviewed article, not a partial one.
 

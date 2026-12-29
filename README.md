@@ -860,8 +860,8 @@ Lengths are counted in characters. Titles are 60 or fewer, descriptions 140 to 1
 | Home | Collage, GIF & Mockup Desk - Free Browser Tools | Make photo collages, GIFs from video, Instagram grids and screenshot mockups in your browser. Free, no watermark, no sign-up and your files never leave you. |
 | About | About Collage, GIF & Mockup Desk | Who builds Collage, GIF & Mockup Desk, why every tool runs in your browser with nothing uploaded, and how to reach the maker, Shoaib Arif, about the site. |
 | Contact | Contact - Collage, GIF & Mockup Desk | Email Shoaib Arif about Collage, GIF & Mockup Desk: bug reports, tool ideas, translations and sponsorship. No contact form, just a direct email address. |
-| Privacy | Privacy Policy - Collage, GIF & Mockup Desk | How this site handles data: images and videos stay on your device, analytics run only after consent, and settings saved in your browser can be cleared. |
-| Cookies | Cookie Policy - Collage, GIF & Mockup Desk | Every cookie and localStorage key Collage, GIF & Mockup Desk uses, what each one does, how long it lasts and how to change your consent choice at any time. |
+| Privacy | Privacy Policy - Collage, GIF & Mockup Desk | How this site handles data: images and videos stay on your device, which analytics run, and settings saved in your browser can be cleared. |
+| Cookies | Cookie Policy - Collage, GIF & Mockup Desk | Every cookie and localStorage key Collage, GIF & Mockup Desk uses, what each one does, how long it lasts and how to block or delete them. |
 | Sponsors | Sponsor Collage, GIF & Mockup Desk | Place your brand beside free collage, GIF and mockup tools used by sellers, creators and developers. See the current sponsors and how to take a slot. |
 
 ### Blog post outlines
@@ -927,6 +927,6 @@ Lengths are counted in characters. Titles are 60 or fewer, descriptions 140 to 1
 - [ ] Accessibility: keyboard-only pass on every tool, screen reader pass on the layers list and slider, contrast pairs as measured in section 5, `prefers-reduced-motion` respected.
 - [ ] `npm test`, typecheck, build and the bundle check (150 KB gzip per route) pass.
 - [ ] Lighthouse 95 or more in all four categories on home and three tool pages; link checker clean.
-- [ ] Legal pages (privacy, cookies with every `gifdesk:` key, terms, disclaimer), about, contact, consent banner with Consent Mode v2 and the sponsor list with 5 slots live.
+- [ ] Legal pages (privacy, cookies with every `gifdesk:` key, terms, disclaimer), about, contact, Google Tag Manager and the sponsor list with 5 slots live.
 - [ ] Two blog posts from section 8 published with measured numbers.
 - [ ] Deployed to https://gifdesk.netlify.app and checked by hand in Chrome, Firefox, Safari and on a phone.
